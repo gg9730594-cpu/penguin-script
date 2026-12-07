@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Документация PenguinScript 1.0</title>
+<style>
+    /* Сброс и базовые настройки */
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background-color: #fff;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+    a {
+        color: #005b9f;
+        text-decoration: none;
+    }
+    a:hover {
+        text-decoration: underline;
+    }
+    code, pre {
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+    }
+
+    /* Верхняя панель (Header) */
+    header {
+        background-color: #333;
+        color: #fff;
+        padding: 0 20px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .header-brand {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+    .header-brand h1 {
+        font-size: 20px;
+        font-weight: normal;
+        letter-spacing: 0.5px;
+    }
+    .header-brand span {
+        font-size: 13px;
+        background: #555;
+        padding: 2px 8px;
+        border-radius: 3px;
+        color: #ddd;
+    }
+    .header-nav {
+        display: flex;
+        gap: 20px;
+    }
+    .header-nav a {
+        color: #ddd;
+        font-size: 14px;
+    }
+    .header-nav a:hover {
+        color: #fff;
+        text-decoration: none;
+    }
+    .search-box {
+        background: #fff;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        padding: 6px 12px;
+        font-size: 13px;
+        width: 250px;
+        color: #333;
+    }
+
+    /* Основной макет */
+    .container {
+        display: flex;
+        flex: 1;
+        max-width: 1400px;
+        margin: 0 auto;
+        width: 100%;
+    }
+
+    /* Боковая панель (Sidebar) */
+    aside.sidebar {
+        width: 280px;
+        background-color: #f8f9fa;
+        border-right: 1px solid #e1e4e8;
+        padding: 30px 20px;
+        flex-shrink: 0;
+        overflow-y: auto;
+    }
+    .sidebar-group {
+        margin-bottom: 25px;
+    }
+    .sidebar-group h3 {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #6a737d;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+    .sidebar-group ul {
+        list-style: none;
+    }
+    .sidebar-group li {
+        margin-bottom: 6px;
+    }
+    .sidebar-group a {
+        color: #24292e;
+        font-size: 14px;
+        display: block;
+        padding: 4px 8px;
+        border-radius: 4px;
+    }
+    .sidebar-group a:hover {
+        background-color: #e1e4e8;
+        text-decoration: none;
+    }
+    .sidebar-group a.active {
+        font-weight: 600;
+        color: #005b9f;
+        background-color: #eaf5ff;
+    }
+
+    /* Основной контент (Main) */
+    main {
+        flex: 1;
+        padding: 40px 50px;
+        max-width: 900px;
+    }
+    main h1 {
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        font-size: 36px;
+        font-weight: normal;
+        margin-bottom: 25px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #eaecef;
+        color: #222;
+    }
+    main h2 {
+        font-size: 24px;
+        font-weight: 600;
+        margin-top: 40px;
+        margin-bottom: 15px;
+        padding-bottom: 5px;
+        border-bottom: 1px solid #eaecef;
+    }
+    main h3 {
+        font-size: 18px;
+        font-weight: 600;
+        margin-top: 25px;
+        margin-bottom: 10px;
+    }
+    main p {
+        font-size: 16px;
+        margin-bottom: 16px;
+        color: #444;
+    }
+    main ul {
+        margin-bottom: 16px;
+        padding-left: 20px;
+    }
+    main li {
+        font-size: 16px;
+        margin-bottom: 6px;
+        color: #444;
+    }
+    
+    /* Встроенный код */
+    code.inline {
+        background-color: #f3f4f6;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 14px;
+        color: #d73a49;
+    }
+
+    /* Блоки кода */
+    pre {
+        background-color: #f6f8fa;
+        border: 1px solid #e1e4e8;
+        border-radius: 6px;
+        padding: 16px;
+        overflow-x: auto;
+        margin-bottom: 20px;
+        font-size: 14px;
+        line-height: 1.5;
+        color: #24292e;
+    }
+    pre code {
+        font-family: inherit;
+    }
+    .code-header {
+        background-color: #eaecef;
+        padding: 8px 16px;
+        border: 1px solid #e1e4e8;
+        border-bottom: none;
+        border-radius: 6px 6px 0 0;
+        font-size: 12px;
+        color: #586069;
+        margin-top: 20px;
+    }
+    .code-header + pre {
+        border-radius: 0 0 6px 6px;
+        margin-top: 0;
+    }
+
+    /* Таблицы */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+        font-size: 15px;
+    }
+    th, td {
+        border: 1px solid #dfe2e5;
+        padding: 10px 14px;
+        text-align: left;
+    }
+    th {
+        background-color: #f6f8fa;
+        font-weight: 600;
+        color: #24292e;
+    }
+    td {
+        color: #444;
+    }
+
+    /* Блоки с примечаниями */
+    .note {
+        background-color: #f8f9fa;
+        border-left: 4px solid #007bff;
+        padding: 15px 20px;
+        margin: 20px 0;
+        border-radius: 0 4px 4px 0;
+    }
+    .note p {
+        margin: 0;
+        font-size: 15px;
+    }
+
+    /* Подвал (Footer) */
+    footer {
+        background-color: #f8f9fa;
+        border-top: 1px solid #e1e4e8;
+        padding: 40px 20px;
+        margin-top: auto;
+        font-size: 14px;
+        color: #6a737d;
+        text-align: center;
+    }
+    footer p {
+        margin-bottom: 10px;
+    }
+    footer a {
+        color: #6a737d;
+        margin: 0 8px;
+    }
+    footer a:hover {
+        color: #005b9f;
+    }
+
+    /* Адаптивность */
+    @media (max-width: 768px) {
+        .container {
+            flex-direction: column;
+        }
+        aside.sidebar {
+            width: 100%;
+            border-right: none;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 20px;
+        }
+        main {
+            padding: 20px;
+        }
+        .header-nav {
+            display: none;
+        }
+        .search-box {
+            width: 150px;
+        }
+    }
+</style>
+</head>
+<body>
+
+    <!-- Шапка -->
+    <header>
+        <div class="header-brand">
+            <h1>PenguinScript</h1>
+            <span>.pgs</span>
+        </div>
+        <nav class="header-nav">
+            <a href="#download">Downloads</a>
+            <a href="#documentation">Documentation</a>
+            <a href="#community">Community</a>
+            <a href="#tools">Tools</a>
+        </nav>
+        <input type="text" class="search-box" placeholder="Search docs...">
+    </header>
+
+    <!-- Основной контейнер -->
+    <div class="container">
+        
+        <!-- Боковое меню -->
+        <aside class="sidebar">
+            <div class="sidebar-group">
+                <h3>Начало работы</h3>
+                <ul>
+                    <li><a href="#install" class="active">Установка</a></li>
+                    <li><a href="#structure">Структура проекта</a></li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-group">
+                <h3>Язык</h3>
+                <ul>
+                    <li><a href="#types">Типы данных</a></li>
+                    <li><a href="#signals">Сигналы</a></li>
+                    <li><a href="#templates">Шаблоны</a></li>
+                    <li><a href="#game-loop">Игровой цикл</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-group">
+                <h3>Инструменты</h3>
+                <ul>
+                    <li><a href="#glacier">Glacier CLI</a></li>
+                    <li><a href="#ice">Ice CLI</a></li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-group">
+                <h3>Ресурсы</h3>
+                <ul>
+                    <li><a href="#">Спецификация языка</a></li>
+                    <li><a href="#">Changelog</a></li>
+                    <li><a href="#">GitHub</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Контент -->
+        <main>
+            <h1>Документация PenguinScript 1.0</h1>
+            
+            <p>Добро пожаловать в официальную документацию PenguinScript. Это строго типизированный язык программирования, созданный для быстрой разработки веб-интерфейсов и игр. Синтаксис знаком разработчикам на JavaScript, но лишен таких проблем, как <code class="inline">any</code>, <code class="inline">undefined</code> и неявное приведение типов.</p>
+
+            <h2 id="install">Установка</h2>
+            <p>Для работы с языком вам понадобится компилятор <strong>Glacier</strong> и пакетный менеджер <strong>Ice</strong>. Вы можете установить их с помощью следующей команды в терминале:</p>
+            
+            <div class="code-header">Терминал</div>
+            <pre><code># macOS / Linux
+curl -fsSL https://penguinscript.dev/install.sh | sh
+
+# Windows (PowerShell)
+irm https://penguinscript.dev/install.ps1 | iex
+
+# Проверка установки
+glacier --version
+# Glacier v1.0.0 (c++20, release)</code></pre>
+
+            <div class="note">
+                <p><strong>Примечание:</strong> Для работы компилятора не требуется Node.js. Glacier — это самодостаточный бинарный файл, написанный на C++20.</p>
+            </div>
+
+            <h2 id="types">Система типов</h2>
+            <p>В PenguinScript нет динамической типизации. Каждая переменная должна иметь строго определенный тип. Неявное приведение типов запрещено.</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Тип</th>
+                        <th>Размер</th>
+                        <th>Описание</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code class="inline">i32</code></td>
+                        <td>4 байта</td>
+                        <td>Целое число со знаком.</td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline">u32</code></td>
+                        <td>4 байта</td>
+                        <td>Целое число без знака.</td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline">f32</code></td>
+                        <td>4 байта</td>
+                        <td>Число с плавающей точкой (одинарная точность).</td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline">f64</code></td>
+                        <td>8 байт</td>
+                        <td>Число с плавающей точкой (двойная точность).</td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline">bool</code></td>
+                        <td>1 байт</td>
+                        <td>Логический тип (<code class="inline">true</code> или <code class="inline">false</code>).</td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline">string</code></td>
+                        <td>-</td>
+                        <td>Неизменяемая строка UTF-8.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2 id="signals">Реактивность и сигналы</h2>
+            <p>Вместо хуков или виртуального DOM, язык использует встроенное ключевое слово <code class="inline">signal</code> для создания реактивных привязок.</p>
+            
+            <div class="code-header">src/main.pgs</div>
+            <pre><code>import { mount } from "@penguin/ui"
+
+let count: i32 = 0
+
+// Реактивный сигнал: пересчитывается при изменении count
+signal doubled: i32 = count * 2
+
+const Counter = () => html`
+  &lt;button class="btn" on:click={() => count += 1}&gt;
+    Clicked ${count} times · x2 = ${doubled}
+  &lt;/button&gt;
+`
+
+mount(Counter, "#app")</code></pre>
+
+            <h2 id="templates">Шаблонные литералы</h2>
+            <p>В язык встроены два типа безопасных шаблонов: <code class="inline">html`...`</code> для работы с DOM и <code class="inline">rich`...`</code> для форматированного текста.</p>
+            
+            <div class="code-header">src/ui/view.pgs</div>
+            <pre><code>const player: string = "Tux"
+const score: i32 = 1280
+
+// HTML-шаблон компилируется в прямые вызовы DOM API
+const card = html`
+  &lt;div class="card"&gt;
+    &lt;h2&gt;Привет, ${player}!&lt;/h2&gt;
+    &lt;p&gt;Очков: ${score}&lt;/p&gt;
+  &lt;/div&gt;
+`
+
+// Rich-текст поддерживает теги [b], [i], [color=...]
+const line = rich`[b]Счёт:[/b] [color=cyan]${score}[/color] очков`
+console.log(line)</code></pre>
+
+            <h2 id="game-loop">Игровой цикл (Scene)</h2>
+            <p>Для создания игр используются встроенные конструкции <code class="inline">scene</code>, <code class="inline">on update(dt)</code> и <code class="inline">on render(ctx)</code>.</p>
+            
+            <div class="code-header">src/game/scene.pgs</div>
+            <pre><code>import { Vec2, keys, Key } from "@penguin/game"
+
+scene Game {
+  let pos: Vec2 = Vec2 { x: 0.0, y: 0.0 }
+  const speed: f32 = 220.0
+
+  on update(dt: f32) {
+    if keys.held(Key.Left)  { pos.x -= speed * dt }
+    if keys.held(Key.Right) { pos.x += speed * dt }
+  }
+
+  on render(ctx: Canvas) {
+    ctx.clear("#ffffff")
+    ctx.rect(pos.x, pos.y, 32.0, 32.0, "#005b9f")
+  }
+}</code></pre>
+
+            <h2 id="glacier">Компилятор Glacier</h2>
+            <p>Glacier компилирует файлы <code class="inline">.pgs</code> в JavaScript, WebAssembly или нативный C-код.</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Команда</th>
+                        <th>Описание</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code class="inline">glacier build</code></td>
+                        <td>Полная сборка проекта</td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline">glacier dev</code></td>
+                        <td>Запуск dev-сервера с горячей перезагрузкой</td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline">glacier check</code></td>
+                        <td>Проверка типов без генерации файлов</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>Пример сборки под WebAssembly:</p>
+            <div class="code-header">Терминал</div>
+            <pre><code>$ glacier build src/main.pgs --target=wasm
+
+  (o_   Glacier v1.0.0  |  Target: WebAssembly
+  //\   Building src/main.pgs...
+  V_/_  Done in 42ms (dist/app.wasm)</code></pre>
+
+            <h2 id="ice">Пакетный менеджер Ice</h2>
+            <p>Ice управляет зависимостями проекта, фиксируя точные версии в файле <code class="inline">ice.lock</code>.</p>
+            
+            <div class="code-header">Терминал</div>
+            <pre><code>$ ice init my-app
+$ cd my-app
+$ ice add @penguin/ui @penguin/game
+
+  resolved 3 packages in 18ms
+  ice.lock updated</code></pre>
+
+            <p>Основные команды:</p>
+            <ul>
+                <li><code class="inline">ice add &lt;pkg&gt;</code> — добавить зависимость.</li>
+                <li><code class="inline">ice install</code> — установить всё из <code class="inline">ice.lock</code>.</li>
+                <li><code class="inline">ice update</code> — обновить пакеты в рамках семантического версионирования.</li>
+            </ul>
+
+        </main>
+    </div>
+
+    <!-- Подвал -->
+    <footer>
+        <p>© 2024 PenguinScript Foundation. Распространяется под лицензией MIT.</p>
+        <p>
+            <a href="#">Политика конфиденциальности</a> · 
+            <a href="#">Условия использования</a> · 
+            <a href="#">GitHub</a> · 
+            <a href="#">Сообщество</a>
+        </p>
+    </footer>
+
+</body>
+</html>

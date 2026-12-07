@@ -1,0 +1,4 @@
+const title: string = "PenguinScript";
+signal score: i32 = 100;
+print(rich`[color=cyan]❄️ Язык:[/color] [b]PenguinScript[/b]`);
+print(rich`[color=green]✓ Статус:[/color] Сборка прошла успешно!`);
